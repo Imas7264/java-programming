@@ -5,70 +5,42 @@ class Test2
  public static void main(String[] args)
  {
   Solution obj = new Solution();
-  int arr[] = {8,1,2,2,100};
-  
-  for(int i: obj.smallerNumbersThanCurrent(arr))
-  {System.out.print(i+" ");}
+  int arr[] = {1,10,11,20};
+  // for(int i: obj.smallerNumbersThanCurrent(arr))
+  // {System.out.print(i+" ");}
 
-  // System.out.println(obj.minAddToMakeValid("()))((("));
+  System.out.println(obj1.returnMin(arr.length, 4, arr));
+  System.out.println(obj.returnMin(arr.length, 4, arr));
  }
 }
 
 
 
-
-// Using prefix sum array improves runtime
-class Solution
+class Solution extends Test, Test2
 {
- public int[] smallerNumbersThanCurrent(int[] nums)
+ static int a;
+
+ int returnMin(int n, int c, int arr[])
  {
-  int freq[] = new int[101];
-  int ans[] = new int[nums.length];
-  int count = 0, prev;
+  int b = a;
+  int l = 0, h = n-1;
+  int d = arr[h]-arr[l], placed = 1, prev = 0;
+  boolean allPlaced = false;
 
-  for(int i=0; i<nums.length; i++)
-  {freq[nums[i]]++;}
-
-  prev = freq[0];
-  freq[0] = 0;
-  for(int i=1; i<freq.length; i++)
+  while(!allPlaced)
   {
-   count = freq[i];
-   freq[i] = freq[i-1] + prev;
-   prev = count;
-  }
-  
-  for(int i=0; i<nums.length; i++)
-  {ans[i] = freq[nums[i]];}
+   for(int i=1; i<n; i++)
+   {
+    if(arr[i]-arr[prev] >= d)
+    {placed++; prev=i;}
 
-  return ans;
+    if(placed==c && i==n)
+    {break;}
+   }
+
+   if()
+  }
+
+  return min;
  }
 }
-
-
-
-// class Solution
-// {
-//  public int[] smallerNumbersThanCurrent(int[] nums)
-//  {
-//   int freq[] = new int[101];
-//   int ans[] = new int[nums.length];
-//   int count;
-
-//   for(int i=0; i<nums.length; i++)
-//   {freq[nums[i]]++;}
-  
-//   for(int i=0; i<nums.length; i++)
-//   {
-//    count=0;
-//    for(int j = nums[i]-1; j>-1; j--)
-//    {
-//     if(freq[j] != 0)
-//     {count += freq[j];}
-//    }
-//    ans[i] = count;
-//   }
-
-//   return ans;
-//  }
-// }
