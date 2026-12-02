@@ -9,38 +9,63 @@ class Test2
   // for(int i: obj.smallerNumbersThanCurrent(arr))
   // {System.out.print(i+" ");}
 
-  System.out.println(obj1.returnMin(arr.length, 4, arr));
-  System.out.println(obj.returnMin(arr.length, 4, arr));
+  System.out.println(obj.myAtoi("21474836409"));
  }
 }
 
 
 
-class Solution extends Test, Test2
+class Solution
 {
- static int a;
-
- int returnMin(int n, int c, int arr[])
+ public int myAtoi(String s)
  {
-  int b = a;
-  int l = 0, h = n-1;
-  int d = arr[h]-arr[l], placed = 1, prev = 0;
-  boolean allPlaced = false;
+  int i = 0, n = s.length(), num=0, neg = -1;
 
-  while(!allPlaced)
+  while(i<n && s.charAt(i) == ' ')
+  {i++;}
+
+  if(i<n && s.charAt(i) == '-')
+  {neg = 1; i++;}
+  else if(i<n && s.charAt(i) == '+')
+  {i++;}
+
+  while(i<n && s.charAt(i) == '0')
+  {i++;}
+
+  char c;
+  int digit;
+  while(i<n)
   {
-   for(int i=1; i<n; i++)
-   {
-    if(arr[i]-arr[prev] >= d)
-    {placed++; prev=i;}
+   c = s.charAt(i);
+   if(!(c>='0' && c<='9'))
+   {return neg*num;}
 
-    if(placed==c && i==n)
-    {break;}
-   }
+   digit = c - '0';
 
-   if()
+   if
+   (
+    neg==-1 && 
+    (
+     num<-(Integer.MAX_VALUE/10) || 
+     (num==-(Integer.MAX_VALUE/10) && digit>Integer.MAX_VALUE%10)
+    )
+   )
+   {return Integer.MAX_VALUE;}
+
+   if
+   (
+    neg==1 && 
+    (
+     num<(Integer.MIN_VALUE/10) || 
+     (num==(Integer.MIN_VALUE/10) && digit>-(Integer.MIN_VALUE%10))
+    )
+   )
+   {return Integer.MIN_VALUE;}
+
+   num = num*10 - digit;
+   i++;
   }
 
-  return min;
+  return neg*num;
  }
 }
