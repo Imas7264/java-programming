@@ -50,6 +50,7 @@ New problems:
 560  - Subarray Sum Equals K
 622  - Design a circular queue
 739  - Daily Temperatures
+856  - Score of Parentheses
 921  - Minimum Add to Make Parenthese Valid
 1004 - Max Consecutive Ones III
 1143 - Longest Common Subsequence
@@ -86,6 +87,7 @@ Homework Problems:
 3    - Longest common substring without repeating characters
 6    - Zigzag Conversion
 7    - Reverse Integer
+8    - String to Integer (atoi)
 9    - Palindrome Number
 14   - Longest common prefix
 27   - Remove Element 
